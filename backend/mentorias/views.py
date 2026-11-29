@@ -7,6 +7,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from cursos.models import Curso
+from usuarios.fotos import versiones_foto
 from usuarios.models import Mentor, Usuario
 
 from .metricas import horas, resumen_sesiones
@@ -53,9 +54,13 @@ def mentores(request):
             })
 
     datos = []
-    for m in Mentor.objects.select_related('usuario').order_by('usuario__nombres'):
+    lista = list(Mentor.objects.select_related('usuario').order_by('usuario__nombres'))
+    fotos = versiones_foto(m.usuario_id for m in lista)
+    for m in lista:
         datos.append({
             'id': m.id,
+            'usuario_id': m.usuario_id,
+            'foto': fotos.get(m.usuario_id),
             'nombre': str(m.usuario),
             'correo': m.usuario.correo,
             'estado': m.usuario.estado,

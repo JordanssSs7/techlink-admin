@@ -74,7 +74,7 @@ def generar_excel(indicadores, sesiones, mentores):
     from openpyxl.styles import Alignment, Font, PatternFill
 
     libro = Workbook()
-    relleno = PatternFill('solid', fgColor='4F46E5')
+    relleno = PatternFill('solid', fgColor='000033')
     encabezado = Font(bold=True, color='FFFFFF')
 
     def hoja(titulo, columnas, filas, anchos):
@@ -113,7 +113,7 @@ def generar_pdf(indicadores, sesiones, mentores):
     def tabla(columnas, filas, anchos):
         t = Table([columnas] + [[str(c) for c in f] for f in filas], colWidths=[a * cm for a in anchos], repeatRows=1)
         t.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#4F46E5')),
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#000033')),
             ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
             ('FONTSIZE', (0, 0), (-1, -1), 8),

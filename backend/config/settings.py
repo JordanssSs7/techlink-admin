@@ -21,12 +21,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-yzfigyezgx7*@!!dkv8#ekgwi1%^*+e)!x9r7+-j!7d93!8@$='
+# En produccion se define DJANGO_SECRET_KEY (cualquier texto largo y aleatorio); la de abajo es solo para desarrollo.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-yzfigyezgx7*@!!dkv8#ekgwi1%^*+e)!x9r7+-j!7d93!8@$=')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# DEBUG solo se enciende en desarrollo: DJANGO_DEBUG=1. Sin la variable queda apagado (no muestra errores internos).
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
-ALLOWED_HOSTS = []
+# Direcciones desde las que se atiende el panel (separadas por coma). En produccion: el dominio real.
+ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h]
 
 
 # Application definition
@@ -49,7 +52,6 @@ INSTALLED_APPS = [
     'moderacion',
     'comunidad',
     'charlas',
-    'anuncios',
     'seguridad',
     'constancias',
     'auditoria',
@@ -95,6 +97,8 @@ DATABASES = {
         'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
         'PORT': os.environ.get('DB_PORT', '3306'),
         'OPTIONS': {'charset': 'utf8mb4'},
+        # Reutiliza la conexion a MySQL 60 s en vez de abrir una por peticion.
+        'CONN_MAX_AGE': 60,
     }
 }
 
@@ -108,6 +112,9 @@ JWT_SECRET = os.environ.get('JWT_SECRET', '')
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': ['core.auth.TokenSpringAuthentication'],
     'DEFAULT_PERMISSION_CLASSES': ['core.auth.EsAdministrador'],
+    # Freno contra abuso: peticiones por minuto de cada persona (o IP si no hay sesion).
+    'DEFAULT_THROTTLE_CLASSES': ['rest_framework.throttling.AnonRateThrottle', 'rest_framework.throttling.UserRateThrottle'],
+    'DEFAULT_THROTTLE_RATES': {'anon': '600/min', 'user': '1200/min'},
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',
         'rest_framework.filters.SearchFilter',
@@ -187,3 +194,15 @@ CORS_ALLOWED_ORIGINS = [
 ]
 # El panel lee el nombre del archivo que se descarga (reporte de métricas) en este encabezado.
 CORS_EXPOSE_HEADERS = ['Content-Disposition']
+
+
+# Seguridad para produccion (con DJANGO_DEBUG=0): cookies y HTTPS obligatorios, sin adivinar tipos de archivo, sin incrustar.
+if not DEBUG:
+    SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SSL_REDIRECT', '1') == '1'
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'

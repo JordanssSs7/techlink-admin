@@ -26,6 +26,7 @@ class AdminAutenticado:
 
     def __init__(self, id, correo, rol):
         self.id = id
+        self.pk = id  # el freno de peticiones (throttling) identifica a la persona por pk
         self.correo = correo
         self.rol = rol
 

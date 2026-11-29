@@ -17,11 +17,13 @@ class UsuarioSerializer(serializers.ModelSerializer):
     ciclo = serializers.SerializerMethodField()
     especialidad = serializers.SerializerMethodField()
     bloqueado = serializers.SerializerMethodField()
+    # Versión de la foto de perfil (fecha de su última actualización) o null si no tiene; la imagen está en /usuarios/{id}/foto/.
+    foto = serializers.SerializerMethodField()
 
     class Meta:
         model = Usuario
         fields = ['id', 'nombres', 'apellidos', 'nombre_completo', 'correo', 'rol', 'estado',
-                  'proveedor', 'fecha_registro', 'ciclo', 'especialidad', 'bloqueado']
+                  'proveedor', 'fecha_registro', 'ciclo', 'especialidad', 'bloqueado', 'foto']
         read_only_fields = ['nombres', 'apellidos', 'correo', 'proveedor', 'fecha_registro']
 
     def get_nombre_completo(self, u):
@@ -38,6 +40,10 @@ class UsuarioSerializer(serializers.ModelSerializer):
             return u.mentor.especialidad
         except Mentor.DoesNotExist:
             return None
+
+    def get_foto(self, u):
+        version = getattr(u, 'foto_version', None)
+        return version.isoformat() if version else None
 
     def get_bloqueado(self, u):
         return bool(u.bloqueado_hasta and u.bloqueado_hasta > timezone.now())

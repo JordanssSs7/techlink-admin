@@ -11,7 +11,6 @@ urlpatterns = [
     path('api/', include('moderacion.urls')),
     path('api/', include('comunidad.urls')),
     path('api/', include('charlas.urls')),
-    path('api/', include('anuncios.urls')),
     path('api/', include('seguridad.urls')),
     path('api/', include('constancias.urls')),
     path('api/', include('auditoria.urls')),

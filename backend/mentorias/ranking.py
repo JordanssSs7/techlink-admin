@@ -5,6 +5,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from cursos.models import Curso
+from usuarios.fotos import versiones_foto
 from usuarios.models import Mentor
 
 from .metricas import ahora_local, filtro_estado, horas
@@ -113,10 +114,14 @@ def ranking_mentores(request):
             acumulado[mentor_id]['cantidad'] += 1
 
     mentores = []
-    for m in Mentor.objects.select_related('usuario').filter(id__in=acumulado.keys()):
+    lista = list(Mentor.objects.select_related('usuario').filter(id__in=acumulado.keys()))
+    fotos = versiones_foto(m.usuario_id for m in lista)
+    for m in lista:
         a = acumulado[m.id]
         mentores.append({
             'id': m.id,
+            'usuario_id': m.usuario_id,
+            'foto': fotos.get(m.usuario_id),
             'nombre': str(m.usuario),
             'correo': m.usuario.correo,
             'estado': m.usuario.estado,
