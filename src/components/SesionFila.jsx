@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FotoUsuario from './FotoUsuario'
 
 const ETIQUETAS = {
   PROGRAMADA: { texto: 'Programada', color: 'azul' },
@@ -44,12 +45,13 @@ function SesionFila({ sesion, onCancelar }) {
           {sesion.hora_inicio} - {sesion.hora_fin}
         </td>
         <td>{sesion.curso ?? '—'}</td>
-        <td>{sesion.mentor}</td>
-        <td>{sesion.estudiante}</td>
+        <td><span className="persona-celda"><FotoUsuario id={sesion.mentor_usuario_id} nombres={sesion.mentor.split(' ')[0]} apellidos={sesion.mentor.split(' ').slice(1).join(' ')} version={sesion.mentor_foto} tam={26} />{sesion.mentor}</span></td>
+        <td><span className="persona-celda"><FotoUsuario id={sesion.estudiante_usuario_id} nombres={sesion.estudiante.split(' ')[0]} apellidos={sesion.estudiante.split(' ').slice(1).join(' ')} version={sesion.estudiante_foto} tam={26} />{sesion.estudiante}</span></td>
         <td>
           <span className={`etiqueta ${color}`}>{texto}</span>
         </td>
-        <td>{sesion.calificacion ? <span className="estrellas">{'★'.repeat(sesion.calificacion)}</span> : '—'}</td>
+        <td>{sesion.calificacion ? <span className="estrellas" title={`${sesion.calificacion} de 5 estrellas`}>{'★'.repeat(sesion.calificacion)}<span className="estrellas-vacias">{'★'.repeat(5 - sesion.calificacion)}</span></span> : '—'}</td>
+        <td>{sesion.nota_estudiante != null ? <span className="nota-veinte"><b>{sesion.nota_estudiante}</b>/20</span> : '—'}</td>
         <td>
           {sesion.estado_sesion === 'PROGRAMADA' && !cancelando && (
             <button className="btn btn-peligro" onClick={() => setCancelando(true)}>
@@ -60,7 +62,7 @@ function SesionFila({ sesion, onCancelar }) {
       </tr>
       {cancelando && sesion.estado_sesion === 'PROGRAMADA' && (
         <tr className="fila-cancelar">
-          <td colSpan="8">
+          <td colSpan="9">
             <form onSubmit={confirmar} className="form-cancelar">
               <input
                 maxLength="300"

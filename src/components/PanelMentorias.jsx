@@ -21,7 +21,7 @@ function PanelMentorias() {
       {!cargando && !error && mentores.length === 0 && <p className="vacio">Todavía no hay mentores registrados.</p>}
 
       {!cargando && !error && (
-        <div className="grid">
+        <div className="lista-plegable">
           {mentores.map((m) => (
             <MentorCard key={m.id} mentor={m} />
           ))}

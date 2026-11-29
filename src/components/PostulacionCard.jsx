@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { abrirArchivo } from '../archivos'
+import FotoUsuario from './FotoUsuario'
+import Icono from './Icono'
 
 const ETIQUETAS = {
   EN_REVISION: { texto: 'En revisión', color: 'ambar' },
@@ -14,6 +16,7 @@ function formatearFecha(texto) {
 // Una postulación a mentor. El padre decide qué pasa al aprobar o rechazar (onAprobar y onRechazar
 // devuelven el texto de error si la API lo rechaza, o una cadena vacía si todo salió bien).
 function PostulacionCard({ postulacion, onAprobar, onRechazar }) {
+  const [abierto, setAbierto] = useState(false)
   const [rechazando, setRechazando] = useState(false)
   const [motivo, setMotivo] = useState('')
   const [error, setError] = useState('')
@@ -32,7 +35,9 @@ function PostulacionCard({ postulacion, onAprobar, onRechazar }) {
   }
 
   async function aprobar() {
-    if (!window.confirm(`¿Aprobar a ${postulacion.postulante}? Su cuenta pasará al rol Mentor.`)) return
+    const cursos = postulacion.cursos?.length ? ` Se agregará(n): ${postulacion.cursos.join(', ')}.` : ''
+    const aviso = postulacion.es_mentor ? `¿Aprobar los cursos pedidos por ${postulacion.postulante}?${cursos}` : `¿Aprobar a ${postulacion.postulante}? Su cuenta pasará al rol Mentor.${cursos}`
+    if (!window.confirm(aviso)) return
     setEnviando(true)
     setError(await onAprobar())
     setEnviando(false)
@@ -51,69 +56,60 @@ function PostulacionCard({ postulacion, onAprobar, onRechazar }) {
     if (!mensaje) setRechazando(false)
   }
 
+  const pendiente = postulacion.estado === 'EN_REVISION'
+
+  // Fila compacta: nombre, correo, ciclo y estado. Al hacer clic se abre el detalle con el comprobante y las acciones.
   return (
-    <article className="postulacion">
-      <div className="postulacion-cabecera">
-        <div>
-          <h3>{postulacion.postulante}</h3>
-          <p className="texto-suave">
-            {postulacion.correo} · Ciclo {postulacion.ciclo ?? '—'}
-          </p>
-        </div>
+    <article className={`fila-plegable${abierto ? ' abierta' : ''}`}>
+      <button type="button" className="fila-resumen" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
+        <FotoUsuario id={postulacion.usuario_id} nombres={postulacion.postulante.split(' ')[0]} apellidos={postulacion.postulante.split(' ').slice(1).join(' ')} version={postulacion.foto} tam={38} enLinea />
+        <span className="fila-titulo">
+          <strong>{postulacion.postulante}</strong>
+          <small>{postulacion.correo} · Ciclo {postulacion.ciclo ?? '—'} · {formatearFecha(postulacion.fecha_envio)}</small>
+        </span>
+        {postulacion.es_mentor && <span className="etiqueta neutra fila-rol">Ya es mentor</span>}
         <span className={`etiqueta ${color}`}>{texto}</span>
-      </div>
-
-      <p className="texto-suave">Enviada el {formatearFecha(postulacion.fecha_envio)}</p>
-      {postulacion.comentario && <p className="comentario">“{postulacion.comentario}”</p>}
-
-      <button type="button" className="comprobante" onClick={verComprobante}>
-        📎 {postulacion.nombre_archivo} ({Math.max(1, Math.round(postulacion.tamano_bytes / 1024))} KB)
+        <span className="fila-flecha"><Icono nombre="flecha" tam={16} /></span>
       </button>
 
-      {postulacion.estado === 'RECHAZADA' && <p className="motivo">Motivo: {postulacion.motivo_revision}</p>}
-      {postulacion.fecha_revision && postulacion.estado !== 'EN_REVISION' && (
-        <p className="texto-suave">Evaluada el {formatearFecha(postulacion.fecha_revision)}</p>
-      )}
-
-      {postulacion.estado === 'EN_REVISION' && !rechazando && (
-        <div className="acciones">
-          <button className="btn btn-ok" onClick={aprobar} disabled={enviando}>
-            Aprobar
-          </button>
-          <button className="btn btn-peligro" onClick={() => setRechazando(true)} disabled={enviando}>
-            Rechazar
-          </button>
-        </div>
-      )}
-
-      {rechazando && (
-        <form onSubmit={confirmarRechazo} className="form-rechazo">
-          <textarea
-            rows="2"
-            maxLength="500"
-            placeholder="Motivo del rechazo (obligatorio)"
-            value={motivo}
-            onChange={(e) => setMotivo(e.target.value)}
-          />
-          <div className="acciones">
-            <button type="submit" className="btn btn-peligro" disabled={enviando}>
-              Confirmar rechazo
-            </button>
-            <button
-              type="button"
-              className="btn btn-borde"
-              onClick={() => {
-                setRechazando(false)
-                setError('')
-              }}
-            >
-              Cancelar
-            </button>
+      <div className="fila-detalle"><div>
+        {postulacion.es_mentor && <p className="texto-suave"><strong>Ya es mentor:</strong> pide dictar otros cursos.</p>}
+        {postulacion.cursos?.length > 0 && (
+          <div>
+            <p className="texto-suave"><strong>Cursos que pide</strong></p>
+            <ul className="chips">{postulacion.cursos.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
-        </form>
-      )}
+        )}
+        {postulacion.comentario && <p className="comentario">“{postulacion.comentario}”</p>}
 
-      {error && <p className="error">{error}</p>}
+        <button type="button" className="comprobante" onClick={verComprobante}>
+          <Icono nombre="clip" tam={15} /> {postulacion.nombre_archivo} ({Math.max(1, Math.round(postulacion.tamano_bytes / 1024))} KB)
+        </button>
+
+        {postulacion.estado === 'RECHAZADA' && <p className="motivo">Motivo: {postulacion.motivo_revision}</p>}
+        {postulacion.fecha_revision && !pendiente && (
+          <p className="texto-suave">Evaluada el {formatearFecha(postulacion.fecha_revision)}</p>
+        )}
+
+        {pendiente && !rechazando && (
+          <div className="acciones">
+            <button className="btn btn-ok" onClick={aprobar} disabled={enviando}>Aprobar</button>
+            <button className="btn btn-peligro" onClick={() => setRechazando(true)} disabled={enviando}>Rechazar</button>
+          </div>
+        )}
+
+        {rechazando && (
+          <form onSubmit={confirmarRechazo} className="form-rechazo">
+            <textarea rows="2" maxLength="500" placeholder="Motivo del rechazo (obligatorio)" value={motivo} onChange={(e) => setMotivo(e.target.value)} />
+            <div className="acciones">
+              <button type="submit" className="btn btn-peligro" disabled={enviando}>Confirmar rechazo</button>
+              <button type="button" className="btn btn-borde" onClick={() => { setRechazando(false); setError('') }}>Cancelar</button>
+            </div>
+          </form>
+        )}
+
+        {error && <p className="error">{error}</p>}
+      </div></div>
     </article>
   )
 }

@@ -47,37 +47,8 @@
 }
 
 /* Botón de Google (pill) */
-.login-google {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.85rem 1.25rem;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.login-google:hover:not(:disabled) { border-color: var(--ink); background: #fafafa; }
-.login-google:disabled { opacity: 0.6; cursor: default; }
 
 /* Separador "O" */
-.login-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.5rem 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-.login-divider::before,
-.login-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
 /* Campos */
 .login-field { margin-bottom: 1.25rem; }
@@ -177,26 +148,6 @@
 .login-submit:disabled { opacity: 0.6; cursor: default; }
 
 /* Acción secundaria bajo el formulario (p. ej. "Cerrar sesión") */
-.login-signup {
-  margin: 1.5rem 0 0;
-  text-align: center;
-}
-.login-link {
-  padding: 0.25rem 0.5rem;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  background: none;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.15s;
-}
-.login-link:hover { color: var(--ink); }
-.login-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .login-note {
   margin-top: 1.5rem;
@@ -205,13 +156,6 @@
   color: var(--muted);
 }
 
-.login-success {
-  padding: 1rem;
-  font-size: 14px;
-  text-align: center;
-  background: #f3f3f3;
-  border-radius: 14px;
-}
 
 /* Panel de la imagen: se funde con el blanco del formulario */
 .login-art {

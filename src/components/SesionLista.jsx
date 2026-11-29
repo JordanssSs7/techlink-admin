@@ -105,7 +105,8 @@ function SesionLista() {
                 <th>Mentor</th>
                 <th>Estudiante</th>
                 <th>Estado</th>
-                <th>Nota</th>
+                <th>Calificó al mentor</th>
+                <th>Nota al estudiante</th>
                 <th />
               </tr>
             </thead>

@@ -23,7 +23,7 @@ function ConstanciaLista() {
   const params = { page: pagina, page_size: TAMANO_PAGINA }
   if (estado) params.estado = estado
   if (busqueda.trim()) params.search = busqueda.trim()
-  const { datos, cargando, error, recargar } = useApi('/constancias/', params)
+  const { datos, setDatos, cargando, error, recargar } = useApi('/constancias/', params)
   const { datos: resumen, recargar: recargarResumen } = useApi('/constancias/resumen/')
   const constancias = datos?.results ?? []
   const total = datos?.count ?? 0
@@ -43,11 +43,15 @@ function ConstanciaLista() {
     if (!window.confirm(`¿Emitir la constancia de ${c.mentor_nombre}? Recibirá un aviso y podrá descargarla.`)) return
     setEmitiendo(c.id)
     try {
-      await api.post(`/constancias/${c.id}/emitir/`)
+      const { data } = await api.post(`/constancias/${c.id}/emitir/`)
+      // La fila pasa a verde en el momento; la lista se recarga un poco después para que se vea el cambio.
+      setDatos((d) => ({ ...d, results: d.results.map((x) => (x.id === c.id ? data : x)) }))
       setAviso({ texto: `Constancia emitida. ${c.mentor_nombre} ya puede descargarla.`, tipo: 'ok' })
+      setEmitiendo(null)
+      recargarResumen()
+      setTimeout(recargar, 1500)
     } catch (err) {
       setAviso({ texto: mensajeDeError(err, 'No se pudo emitir la constancia.'), tipo: 'error' })
-    } finally {
       setEmitiendo(null)
       recargar()
       recargarResumen()
@@ -110,7 +114,7 @@ function ConstanciaLista() {
                     {c.estado === 'EMITIDA' ? (
                       <span className="etiqueta verde">Emitida</span>
                     ) : (
-                      <span className="etiqueta ambar">Por emitir</span>
+                      <span className="etiqueta por-emitir">Por emitir</span>
                     )}
                     {c.estado === 'EMITIDA' && (
                       <small className="texto-suave">
@@ -121,9 +125,13 @@ function ConstanciaLista() {
                   </td>
                   <td>
                     {c.estado === 'PENDIENTE' && (
-                      <button className="btn btn-primario" disabled={emitiendo === c.id} onClick={() => emitir(c)}>
-                        {emitiendo === c.id ? 'Emitiendo...' : 'Emitir constancia'}
+                      // Amarillo mientras está por emitir; al emitirse la fila pasa a la etiqueta verde "Emitida".
+                      <button className="btn btn-pendiente" disabled={emitiendo === c.id} onClick={() => emitir(c)}>
+                        {emitiendo === c.id ? <><span className="giro" aria-hidden="true" />Emitiendo…</> : 'Emitir constancia'}
                       </button>
+                    )}
+                    {c.estado === 'EMITIDA' && (
+                      <span className="hecho">✓ Generada</span>
                     )}
                   </td>
                 </tr>

@@ -9,7 +9,7 @@ function ModeracionPage() {
       <EncabezadoPagina
         etiqueta="Moderación"
         titulo="Calificaciones y comentarios"
-        intro="Oculta las calificaciones con contenido inapropiado. Una calificación oculta deja de contar para la reputación del mentor."
+        intro="Aquí están las calificaciones con estrellas (y comentario opcional) que los estudiantes dejan a sus mentores al terminar una sesión. Solo se ocultan si el comentario es ofensivo o inapropiado; una oculta deja de contar en la reputación del mentor."
       />
       <Tarjeta>
         <CalificacionLista />

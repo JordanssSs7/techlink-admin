@@ -1,0 +1,173 @@
+/* Estilo "tablero flotante" (según la referencia del cliente) con la paleta de TechLink. Va después de admin.css.
+   Lienzo gris azulado, menú marino flotante, tarjetas blancas muy redondeadas y píldoras en la barra superior. */
+:root { --fondo: #eef0f5; --radio: 20px; --radio-sm: 10px; }
+.tarjeta, .kpi { border-radius: var(--radio); }
+
+/* ---------- Menú lateral flotante ---------- */
+@media (min-width: 901px) {
+  .sidebar {
+    top: 12px;
+    height: calc(100vh - 24px);
+    margin: 12px 0 12px 12px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -24px rgb(0 0 51 / 55%);
+  }
+}
+.sidebar-usuario-fila .foto-usuario { box-shadow: 0 0 0 2px rgb(255 255 255 / 20%); }
+
+/* ---------- Barra superior con píldoras ---------- */
+.barra-superior { gap: 12px; height: 68px; padding: 0 28px; background: rgb(238 240 245 / 80%); border-bottom: 0; }
+.migas { gap: 6px; }
+.migas-marca { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 12.5px; font-weight: 600; color: #fff !important; background: var(--tinta); border-radius: 999px; transition: transform 0.2s var(--curva), box-shadow 0.2s; }
+.migas-marca:hover { transform: translateY(-1px); box-shadow: 0 8px 16px -10px rgb(0 0 0 / 60%); }
+.migas-sep { padding: 0 4px; font-size: 16px; color: var(--plomo-400); }
+.migas-pildora { padding: 7px 14px; font-size: 12.5px; font-weight: 500; color: var(--plomo-600); background: #fff; border-radius: 999px; box-shadow: var(--sombra); white-space: nowrap; }
+.migas-pildora.actual { font-weight: 600; color: var(--tinta); overflow: hidden; text-overflow: ellipsis; }
+.barra-derecha { gap: 10px; }
+.barra-foto { box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgb(0 0 0 / 40%); }
+
+/* Indicador "En vivo" */
+.estado-vivo { display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 12px; color: var(--plomo-600); background: #fff; border-radius: 999px; box-shadow: var(--sombra); white-space: nowrap; }
+.estado-vivo-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--ambar); }
+.estado-vivo.conectado .estado-vivo-punto { background: var(--verde); animation: vivo 1.6s ease-out infinite; }
+.estado-vivo-texto { font-weight: 700; color: var(--tinta); }
+.estado-vivo-cuenta { padding-left: 8px; border-left: 1px solid var(--plomo-200); }
+.estado-vivo-hace { color: var(--plomo-400); }
+@keyframes vivo { 0% { box-shadow: 0 0 0 0 rgb(22 163 74 / 55%); } 100% { box-shadow: 0 0 0 8px rgb(22 163 74 / 0%); } }
+
+/* ---------- Foto de perfil (o iniciales) ---------- */
+.foto-usuario { position: relative; flex: none; display: inline-grid; place-items: center; width: var(--tam); height: var(--tam); border-radius: 50%; background: var(--plomo-900); color: #fff; }
+.foto-usuario img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; animation: foto-entra 0.4s ease; }
+.foto-iniciales { font-size: calc(var(--tam) * 0.36); font-weight: 700; letter-spacing: 0.02em; }
+.foto-en-linea { position: absolute; right: -1px; bottom: -1px; width: calc(var(--tam) * 0.3); height: calc(var(--tam) * 0.3); min-width: 9px; min-height: 9px; background: var(--verde); border: 2px solid #fff; border-radius: 50%; }
+@keyframes foto-entra { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+.foto-usuario.sidebar-avatar { width: var(--tam); height: var(--tam); border-radius: 50%; color: var(--tinta); background: #fff; }
+.en-linea-texto { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 7px; font-size: 10.5px; font-weight: 600; color: var(--verde-texto); background: var(--verde-fondo); border-radius: 999px; vertical-align: 1px; }
+.en-linea-texto::before { content: ''; width: 5px; height: 5px; background: var(--verde); border-radius: 50%; }
+
+/* ---------- Cabecera del tablero ---------- */
+.cabecera-fila { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cabecera-fila h1 { font-size: 30px; }
+.pildora-periodo { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; background: #fff; border-radius: 999px; box-shadow: var(--sombra); }
+
+/* ---------- Rejilla del tablero ---------- */
+.tablero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.tablero-grid > * { animation: entra 0.55s var(--curva) backwards; }
+.tablero-grid > :nth-child(2) { animation-delay: 60ms; }
+.tablero-grid > :nth-child(3) { animation-delay: 110ms; }
+.tablero-grid > :nth-child(4) { animation-delay: 160ms; }
+.tablero-grid > :nth-child(5) { animation-delay: 210ms; }
+.tablero-grid > :nth-child(6) { animation-delay: 260ms; }
+.tablero-grid > :nth-child(7) { animation-delay: 310ms; }
+.tablero-grid > :nth-child(8) { animation-delay: 360ms; }
+.t-barras, .t-dona, .t-pendientes, .t-recientes { grid-column: span 4; }
+.t-vivo { grid-column: span 4; grid-row: span 2; }
+
+.t-tarjeta { padding: 20px; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); transition: transform 0.3s var(--curva), box-shadow 0.3s; }
+.t-tarjeta:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
+.t-tarjeta > header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.t-tarjeta h2, .t-vivo h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.ver-todo { font-size: 12px; font-weight: 600; color: var(--plomo-600); text-decoration: none; }
+.ver-todo:hover { color: var(--tinta); text-decoration: underline; }
+
+/* Tarjeta principal: degradado marino → lavanda grisácea, como la tarjeta destacada de la referencia */
+@keyframes flotar { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-14px, -10px); } }
+
+/* Indicadores con tendencia */
+
+/* Barras en tonos suaves de la paleta, alternados */
+.t-barras .grafico { height: 170px; padding-top: 4px; background: none; }
+.t-barras .barra { max-width: 30px; border-radius: 10px; }
+.t-barras .barra-col:nth-child(4n+1) .barra { background: #000033; }
+.t-barras .barra-col:nth-child(4n+2) .barra { background: #b9bbdc; }
+.t-barras .barra-col:nth-child(4n+3) .barra { background: #1D1D1B; }
+.t-barras .barra-col:nth-child(4n+4) .barra { background: #d6d7e0; }
+.t-barras .barra-col:hover .barra { filter: brightness(1.15); }
+
+/* Dona */
+.dona { display: flex; align-items: center; gap: 18px; }
+.dona svg { flex: none; width: 130px; height: 130px; }
+.dona-arco { animation: dona-entra 1s var(--curva) backwards; animation-delay: calc(var(--i) * 120ms); }
+@keyframes dona-entra { from { stroke-dasharray: 0 400; } }
+.dona-total { font-size: 24px; font-weight: 750; fill: var(--tinta); }
+.dona-sub { font-size: 10px; fill: var(--plomo-600); }
+.dona-leyenda { flex: 1; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--plomo-600); }
+.dona-leyenda li { display: flex; align-items: center; gap: 8px; }
+.dona-leyenda b { margin-left: auto; color: var(--tinta); }
+.dona-color { width: 10px; height: 10px; border-radius: 3px; }
+
+/* En línea ahora: tarjeta oscura (marino → negro) */
+.t-vivo { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 22px; color: #fff; border-radius: var(--radio); background: linear-gradient(160deg, #13134a 0%, var(--marino) 45%, #0d0d12 100%); box-shadow: 0 24px 40px -26px rgb(0 0 51 / 70%); }
+.t-vivo::before { content: ''; position: absolute; top: -70px; right: -70px; width: 200px; height: 200px; background: radial-gradient(circle, rgb(22 163 74 / 28%), transparent 70%); animation: flotar 7s ease-in-out infinite; pointer-events: none; }
+.t-vivo header { display: flex; align-items: center; justify-content: space-between; }
+
+/* Últimos registros */
+.recientes { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.recientes li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--plomo-100); }
+.recientes li:last-child { border-bottom: 0; }
+.recientes-nombre { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.recientes-nombre strong { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recientes-nombre small { font-size: 11.5px; color: var(--plomo-600); }
+
+@media (max-width: 1280px) {
+.t-barras, .t-dona, .t-pendientes, .t-recientes { grid-column: span 6; }
+  .t-vivo { grid-column: span 12; grid-row: auto; min-height: 240px; }
+}
+@media (max-width: 760px) {
+.t-barras, .t-dona, .t-pendientes, .t-recientes { grid-column: span 12; }
+  .estado-vivo-hace, .estado-vivo-cuenta, .migas-marca, .migas-sep { display: none; }
+}
+
+/* ---------- Tablero compacto: cifras en franja y menos tarjetas ---------- */
+.tablero-grid { gap: 14px; }
+.t-stat { grid-column: span 3; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; border-radius: 16px; box-shadow: var(--sombra); transition: transform 0.25s var(--curva), box-shadow 0.25s; }
+.t-stat:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
+.t-stat-icono { flex: none; display: grid; place-items: center; width: 38px; height: 38px; color: #fff; background: var(--marino); border-radius: 12px; }
+.t-stat-texto { display: flex; flex-direction: column; min-width: 0; font-size: 12px; font-weight: 600; color: var(--plomo-600); line-height: 1.25; }
+.t-stat-texto b { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; color: var(--tinta); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.t-stat-texto small { font-size: 11px; font-weight: 500; color: var(--plomo-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-stat-texto small.sube { color: var(--verde-texto); font-weight: 600; }
+.t-stat-texto small.baja { color: var(--rojo-texto); font-weight: 600; }
+.t-punto { width: 10px; height: 10px; border-radius: 50%; background: var(--ambar); }
+.t-punto.on { background: #4ade80; animation: vivo 1.6s ease-out infinite; }
+.t-barras, .t-pendientes { grid-column: span 7; }
+.t-dona, .t-recientes { grid-column: span 5; }
+.t-pendientes { grid-column: span 5; }
+.t-recientes { grid-column: span 7; }
+.t-tarjeta { padding: 16px 18px; border-radius: 16px; }
+.t-tarjeta > header { margin-bottom: 8px; }
+.t-barras .grafico { height: 140px; }
+.dona svg { width: 110px; height: 110px; }
+.recientes li { padding: 7px 0; }
+@media (max-width: 1280px) { .t-stat { grid-column: span 6; } .t-barras, .t-dona, .t-pendientes, .t-recientes { grid-column: span 12; } }
+@media (max-width: 560px) { .t-stat { grid-column: span 12; } }
+
+/* ---------- Logo del menú: se mueve al pasar el mouse ---------- */
+.logo { cursor: default; }
+.logo svg { transition: transform 0.45s var(--curva); }
+.logo:hover svg { transform: rotate(-12deg) scale(1.12); animation: logo-vaiven 0.9s ease-in-out; }
+@keyframes logo-vaiven { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg) scale(1.1); } 60% { transform: rotate(8deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .logo:hover svg { animation: none; } }
+
+/* ---------- Estrellas amarillas, notas, fotos en tablas y ranking ---------- */
+.estrellas { color: #f5a524; letter-spacing: 1px; }
+.estrellas-vacias { color: var(--plomo-200); }
+.nota-veinte { font-size: 12.5px; color: var(--plomo-600); white-space: nowrap; }
+.nota-veinte b { font-size: 15px; color: var(--tinta); }
+.persona-celda { display: inline-flex; align-items: center; gap: 8px; }
+.persona-celda .foto-usuario { box-shadow: none; }
+.mentor-celda { display: flex; align-items: center; gap: 12px; }
+.fila-resumen .foto-usuario { box-shadow: none; }
+
+/* Primer puesto del ranking: fondo dorado suave y medalla */
+.fila-primero td { background: linear-gradient(90deg, #fff7e0, #fffdf5 70%); }
+.fila-primero td:first-child { box-shadow: inset 3px 0 0 #f5a524; }
+.fila-primero .puesto-1 { color: #5c3d00; background: #f5a524; }
+.fila-primero .celda-doble { font-weight: 700; }
+
+/* Métricas: la calificación promedio en tonos cálidos y las horas en marino */
+.metrica:nth-child(3) .metrica-valor { color: #b9770e; }
+.metrica:nth-child(3) .estrellas { font-size: 0.8em; }
+.metrica:nth-child(3) .distribucion-barra div { background: linear-gradient(90deg, #f5a524, #fbc561); }
+.metrica:nth-child(2) .metrica-valor { color: var(--marino); }

@@ -81,7 +81,7 @@ function UsuarioLista() {
       )}
 
       {!cargando && !error && (
-        <div className="grid">
+        <div className="lista-plegable">
           {usuarios.map((u) => (
             <UsuarioCard
               key={u.id}

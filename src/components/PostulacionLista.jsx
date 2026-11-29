@@ -73,7 +73,7 @@ function PostulacionLista() {
       )}
 
       {!cargando && !error && (
-        <div className="grid">
+        <div className="lista-plegable">
           {postulaciones.map((p) => (
             <PostulacionCard
               key={p.id}

@@ -17,8 +17,11 @@ export default defineConfig({
         rewrite: (ruta) => ruta.replace(/^\/spring/, ''),
         // Spring solo acepta peticiones desde los orígenes de su lista (5173 y 3000) y responde 403 al 5174.
         // Como esta petición ya la hace el servidor de Vite, se quita el encabezado Origin del navegador.
+        // También reenvía el WebSocket de tiempo real (/spring/ws/eventos), sin el Origin del navegador por el mismo motivo.
+        ws: true,
         configure: (proxy) => {
           proxy.on('proxyReq', (peticion) => peticion.removeHeader('origin'))
+          proxy.on('proxyReqWs', (peticion) => peticion.removeHeader('origin'))
         },
       },
     },
