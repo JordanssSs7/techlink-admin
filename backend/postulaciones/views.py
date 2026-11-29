@@ -1,6 +1,6 @@
 from urllib.parse import quote
 
-from django.db import transaction
+from django.db import connection, transaction
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -57,7 +57,12 @@ class PostulacionViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, views
                                 status=status.HTTP_400_BAD_REQUEST)
             usuario.rol = Rol.objects.get(nombre='MENTOR')
             usuario.save(update_fields=['rol'])
-            Mentor.objects.get_or_create(usuario=usuario)
+            mentor, _ = Mentor.objects.get_or_create(usuario=usuario)
+            # Los cursos que pidió pasan a ser suyos (si ya era mentor, se suman a los que tenía).
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    'INSERT IGNORE INTO mentor_cursos (id_mentor, id_curso) '
+                    'SELECT %s, id_curso FROM postulacion_cursos WHERE id_postulacion = %s', [mentor.id, postulacion.id])
             postulacion.estado = 'APROBADA'
             postulacion.fecha_revision = timezone.now()
             postulacion.motivo_revision = None

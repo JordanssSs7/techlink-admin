@@ -9,7 +9,7 @@ function EmparejamientoPage() {
       <EncabezadoPagina
         etiqueta="Inteligencia artificial"
         titulo="Criterios de emparejamiento"
-        intro="Ajusta cuánto pesan los cursos en común, la calificación y la disponibilidad al recomendar mentores, y mira el resultado antes de guardar."
+        intro="Cuando un estudiante pide ayuda, la IA ordena a los mentores según cuántos de sus cursos domina, su calificación y su horario libre. Aquí decides cuánto pesa cada factor y pruebas con un caso antes de guardar."
       />
       <Tarjeta>
         <CriteriosIA />

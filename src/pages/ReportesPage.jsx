@@ -9,7 +9,7 @@ function ReportesPage() {
       <EncabezadoPagina
         etiqueta="Moderación"
         titulo="Reportes"
-        intro="Revisa lo que reportan estudiantes y mentores. Cierra cada reporte con una nota de lo que se decidió."
+        intro="Denuncias que envían los usuarios desde el foro, sus sesiones o el ranking de mentores. Revisa cada una y ciérrala con una nota de lo que decidiste."
       />
       <Tarjeta>
         <ReporteLista />

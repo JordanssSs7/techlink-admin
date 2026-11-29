@@ -40,6 +40,23 @@ class Usuario(models.Model):
         return f'{self.nombres} {self.apellidos}'
 
 
+class UsuarioFoto(models.Model):
+    """HU-13: foto de perfil que el usuario sube en la aplicación de usuario (tabla usuario_fotos, una por usuario).
+
+    El panel solo la lee para mostrarla junto al nombre; la fecha de actualización sirve de versión para la caché del navegador.
+    """
+
+    usuario = models.OneToOneField(Usuario, on_delete=models.DO_NOTHING, primary_key=True, db_column='id_usuario',
+                                   related_name='foto')
+    tipo_contenido = models.CharField(max_length=30)
+    contenido = models.BinaryField()
+    fecha_actualizacion = models.DateTimeField()
+
+    class Meta:
+        managed = False
+        db_table = 'usuario_fotos'
+
+
 class Estudiante(models.Model):
     id = models.AutoField(primary_key=True, db_column='id_estudiante')
     # Relación 1:1 → cada estudiante es exactamente un usuario.

@@ -1,5 +1,9 @@
 from rest_framework import serializers
 
+from django.db import connection
+
+from usuarios.fotos import versiones_foto
+
 from .metricas import estado_sesion, horas
 from .models import Sesion
 
@@ -17,11 +21,17 @@ class SesionSerializer(serializers.ModelSerializer):
     horas = serializers.SerializerMethodField()
     estado_sesion = serializers.SerializerMethodField()
     calificacion = serializers.SerializerMethodField()
+    nota_estudiante = serializers.SerializerMethodField()
+    mentor_usuario_id = serializers.IntegerField(source='mentor.usuario_id', read_only=True)
+    estudiante_usuario_id = serializers.IntegerField(source='estudiante.usuario_id', read_only=True)
+    mentor_foto = serializers.SerializerMethodField()
+    estudiante_foto = serializers.SerializerMethodField()
 
     class Meta:
         model = Sesion
         fields = ['id', 'mentor', 'mentor_correo', 'estudiante', 'estudiante_correo', 'curso', 'fecha', 'hora_inicio',
-                  'hora_fin', 'horas', 'estado', 'estado_sesion', 'calificacion', 'enlace_reunion']
+                  'hora_fin', 'horas', 'estado', 'estado_sesion', 'calificacion', 'nota_estudiante', 'mentor_usuario_id', 'estudiante_usuario_id', 'mentor_foto',
+                  'estudiante_foto', 'enlace_reunion']
         read_only_fields = fields
 
     def get_mentor(self, s):
@@ -38,6 +48,22 @@ class SesionSerializer(serializers.ModelSerializer):
 
     def get_estado_sesion(self, s):
         return estado_sesion(s, self.context['ahora'])
+
+    def get_mentor_foto(self, s):
+        return versiones_foto([s.mentor.usuario_id]).get(s.mentor.usuario_id)
+
+    def get_estudiante_foto(self, s):
+        return versiones_foto([s.estudiante.usuario_id]).get(s.estudiante.usuario_id)
+
+    def get_nota_estudiante(self, s):
+        """La nota (1 a 20) que el mentor le puso al estudiante en esta sesión; None si todavía no la puso."""
+        try:
+            with connection.cursor() as c:
+                c.execute('SELECT nota FROM calificaciones_estudiante WHERE id_sesion = %s', [s.id])
+                fila = c.fetchone()
+        except Exception:
+            return None
+        return fila[0] if fila else None
 
     def get_calificacion(self, s):
         # La relación inversa lanza una excepción si la sesión todavía no tiene calificación.

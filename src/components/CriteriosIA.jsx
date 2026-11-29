@@ -62,6 +62,7 @@ function CriteriosIA() {
   const [intento, setIntento] = useState(0)
   const [pesos, setPesos] = useState(null)
   const [cursosElegidos, setCursosElegidos] = useState([])
+  const [buscaCurso, setBuscaCurso] = useState('')
   const [previa, setPrevia] = useState(null) // { actual, nuevo, pesos, cursos }
   const [calculando, setCalculando] = useState(false)
   const [errorPrevia, setErrorPrevia] = useState('')
@@ -178,13 +179,19 @@ function CriteriosIA() {
 
       <h3 className="demanda-titulo">Probar con un caso</h3>
       <p className="texto-suave">Elige hasta 5 cursos que un estudiante necesitaría reforzar y compara qué mentores saldrían.</p>
+      <div className="cursos-barra">
+        <input type="search" value={buscaCurso} onChange={(e) => setBuscaCurso(e.target.value)} placeholder="Buscar un curso..." aria-label="Buscar un curso" />
+        <span className="texto-suave">{cursosElegidos.length} de 5 elegidos</span>
+        {cursosElegidos.length > 0 && <button type="button" className="btn btn-borde" onClick={() => setCursosElegidos([])}>Quitar todos</button>}
+      </div>
       <div className="cursos-prueba">
-        {(cursos ?? []).map((c) => {
+        {(cursos ?? []).filter((c) => c.nombre.toLowerCase().includes(buscaCurso.trim().toLowerCase())).map((c) => {
           const marcado = cursosElegidos.includes(c.id)
           return (
-            <button key={c.id} type="button" className={`curso-chip${marcado ? ' marcado' : ''}`} aria-pressed={marcado}
+            <button key={c.id} type="button" className={`curso-chip${marcado ? ' marcado' : ''}`} aria-pressed={marcado} title={c.nombre}
               disabled={!marcado && cursosElegidos.length >= 5} onClick={() => alternarCurso(c.id)}>
-              {c.nombre}
+              <span className="curso-chip-marca" aria-hidden="true">{marcado ? '✓' : ''}</span>
+              <span className="curso-chip-texto">{c.nombre}</span>
             </button>
           )
         })}

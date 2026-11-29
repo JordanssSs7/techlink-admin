@@ -5,20 +5,11 @@ import { borrarSesion } from '../auth/sesion'
 import { URL_SALIDA } from '../config'
 import useApi from '../hooks/useApi'
 import { GRUPOS, INICIO, grupoDeRuta } from '../menu'
+import FotoUsuario from './FotoUsuario'
 import Icono from './Icono'
 
-function iniciales(usuario) {
-  return `${usuario.nombres ?? ''} ${usuario.apellidos ?? ''}`
-    .split(' ')
-    .filter((p) => p && p !== '-')
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase()
-}
-
 // Menú lateral: cada opción abre su propia pantalla. En pantallas pequeñas se abre y se cierra desde la barra superior.
-function Sidebar({ abierto, onCerrar }) {
+function Sidebar({ abierto, onCerrar, foto }) {
   const { usuario } = useAuth()
   // HU-27: constancias de mentores que ya cumplieron las horas y esperan que el administrador las emita.
   const { datos: constancias } = useApi('/constancias/resumen/')
@@ -87,7 +78,7 @@ function Sidebar({ abierto, onCerrar }) {
 
       <div className="sidebar-usuario">
         <div className="sidebar-usuario-fila">
-          <span className="sidebar-avatar">{iniciales(usuario)}</span>
+          <FotoUsuario id={usuario.id} nombres={usuario.nombres} apellidos={usuario.apellidos} version={foto} tam={36} className="sidebar-avatar" />
           <div className="sidebar-usuario-texto">
             <p className="sidebar-usuario-nombre">{nombre}</p>
             <p className="sidebar-usuario-dato">Administrador</p>

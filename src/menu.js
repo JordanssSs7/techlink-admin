@@ -31,7 +31,6 @@ export const GRUPOS = [
     icono: 'chat',
     enlaces: [
       { ruta: '/foro', texto: 'Foro y recursos', icono: 'chat', desc: 'Consultas y recursos que publica la comunidad.' },
-      { ruta: '/anuncios', texto: 'Anuncios', icono: 'megafono', desc: 'Avisos para estudiantes, mentores o todos.' },
       { ruta: '/reportes', texto: 'Reportes', icono: 'alerta', desc: 'Denuncias que hicieron los usuarios.' },
       { ruta: '/moderacion', texto: 'Moderación', icono: 'escudo', desc: 'Contenido retenido por el filtro automático.' },
     ],

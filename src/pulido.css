@@ -1,0 +1,176 @@
+/* Pulido del panel de administración: más compacto, ordenado y adaptable. Va después de index.css.
+   Paleta: negro #1D1D1B, blanco y azul marino #000033 solo en detalles. Los colores no se animan (sin degradados ni cambios de
+   color al pasar el mouse): lo que se mueve es la posición y la sombra. El único color extra es el verde de las constancias por emitir. */
+:root {
+  --tinta: #1D1D1B;
+  --texto: #1D1D1B;
+  --marino: #000033;
+  --marino-claro: #eceef7;
+  --verde-aviso: #15803d;
+  --radio: 22px;
+}
+
+/* ---------- Sin transiciones de color: solo movimiento y sombra ---------- */
+.btn, .enlace, .nav-grupo-btn, .sidebar-salir, .pestanas button, .curso-chip, .sel-boton, input, select, textarea, .fila-plegable, .kpi, .barra { transition-property: transform, box-shadow; transition-duration: 0.22s; }
+.btn:hover:not(:disabled), .btn-primario:hover:not(:disabled), .btn-ok:hover:not(:disabled), .btn-peligro:hover:not(:disabled), .btn-borde:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 16px -10px rgb(0 0 0 / 45%); }
+.btn-primario:hover:not(:disabled), .btn-ok:hover:not(:disabled) { background: var(--tinta); }
+.btn-peligro:hover:not(:disabled) { background: #fff; color: var(--tinta); }
+.btn-borde:hover:not(:disabled) { border-color: var(--borde); }
+.pestanas button:hover:not(.activa) { background: #fff; transform: translateY(-1px); }
+.curso-chip:hover:not(:disabled) { background: #fff; transform: translateY(-1px); }
+tbody tr { transition: none; }
+.barra, .progreso-ok, .avatar, .sidebar { background-image: none; }
+.barra { background: var(--tinta); }
+.progreso-ok { background: var(--tinta); }
+.avatar { background: var(--tinta); }
+.sidebar { background: #121211; }
+
+/* ---------- Más compacto ---------- */
+main { max-width: 1120px; padding: clamp(1.1rem, 3.5vh, 2rem) clamp(0.9rem, 3.5vw, 2rem) 3rem; position: relative; z-index: 1; }
+.pagina-cabecera { margin-bottom: 1.25rem; }
+.pagina-cabecera h1 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.035em; }
+.pagina-intro { margin-top: 0.5rem; font-size: 14.5px; max-width: 620px; }
+.eyebrow { margin-bottom: 0.5rem; font-size: 11px; }
+.eyebrow::before { background: var(--marino); height: 2px; }
+.tarjeta { padding: 20px; border-radius: var(--radio); margin-bottom: 18px; }
+.tarjeta-cabecera h2 { font-size: 17px; }
+.btn { padding: 7px 15px; font-size: 12.5px; }
+input, select, textarea { padding: 8px 15px; font-size: 13.5px; }
+.sel-boton { padding: 8px 14px 8px 16px; font-size: 13.5px; min-width: 140px; }
+.barra-filtros { gap: 8px; margin-bottom: 14px; }
+.barra-filtros input[type='search'] { min-width: 200px; }
+.pestanas { gap: 6px; margin-bottom: 14px; }
+.pestanas button { padding: 6px 15px; font-size: 13px; }
+.pestanas button.activa { background: var(--tinta); }
+th { padding: 8px 10px; font-size: 11px; white-space: nowrap; }
+td { padding: 10px; }
+table { font-size: 13.5px; }
+.tabla-scroll table { min-width: 560px; }
+.texto-tabla { min-width: 170px; max-width: 360px; overflow-wrap: break-word; }
+.celda-doble { min-width: 150px; }
+.nota { margin-top: 12px; }
+.kpi { padding: 16px; border-radius: 20px; }
+.metrica { padding: 16px; border-radius: 18px; gap: 6px; }
+.metrica-valor { font-size: 28px; }
+.resumen-cursos .metrica-valor { font-size: 24px; }
+.resumen-cursos { gap: 10px; margin-bottom: 14px; }
+.form-charla { padding: 16px; }
+.criterio { padding: 14px; border-radius: 16px; }
+.criterio-valor b { font-size: 24px; }
+.chips li { padding: 3px 10px; font-size: 11.5px; background: var(--marino-claro); color: var(--marino); }
+.comentario, .motivo { font-size: 12.5px; }
+.aviso { padding: 9px 16px; font-size: 13px; }
+
+/* Sobre las tablas: una barra marino al pasar el mouse, sin cambiar colores */
+tbody tr:hover { background: transparent; }
+tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--marino); }
+tbody tr { animation: fila-entra 0.4s var(--curva) backwards; }
+tbody tr:nth-child(1) { animation-delay: 30ms; }
+tbody tr:nth-child(2) { animation-delay: 65ms; }
+tbody tr:nth-child(3) { animation-delay: 100ms; }
+tbody tr:nth-child(4) { animation-delay: 135ms; }
+tbody tr:nth-child(5) { animation-delay: 170ms; }
+tbody tr:nth-child(6) { animation-delay: 205ms; }
+tbody tr:nth-child(7) { animation-delay: 240ms; }
+tbody tr:nth-child(8) { animation-delay: 275ms; }
+tbody tr:nth-child(9) { animation-delay: 310ms; }
+tbody tr:nth-child(n+10) { animation-delay: 345ms; }
+@keyframes fila-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.etiqueta.azul { color: var(--marino); box-shadow: inset 0 0 0 1.5px var(--marino); }
+
+/* ---------- Constancias por emitir: el aviso va en verde ---------- */
+.insignia-menu { color: #fff; background: var(--verde-aviso); box-shadow: 0 0 0 2px #121211; }
+.etiqueta.por-emitir { color: #fff; background: var(--verde-aviso); }
+.etiqueta.por-emitir::before { content: '●'; font-size: 8px; }
+
+/* ---------- Filas que se abren con un clic (usuarios, postulaciones, mentorías) ---------- */
+.lista-plegable { display: flex; flex-direction: column; gap: 8px; }
+.fila-plegable { background: #fff; border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; animation: fila-entra 0.4s var(--curva) backwards; }
+.fila-plegable:hover { transform: translateY(-1px); box-shadow: var(--sombra); }
+.fila-plegable.abierta { border-color: var(--marino); box-shadow: var(--sombra); }
+.fila-plegable.inactiva .fila-resumen { opacity: 0.6; }
+.fila-resumen { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 14px; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.fila-resumen .avatar { width: 36px; height: 36px; font-size: 12px; }
+.fila-titulo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fila-titulo strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-titulo small { font-size: 12px; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-dato { flex: none; font-size: 12.5px; color: var(--suave); }
+.fila-rol { flex: none; }
+.estado-punto { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--suave); }
+.estado-punto::before { content: ''; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--gris-claro); }
+.estado-punto.activo { color: var(--tinta); }
+.estado-punto.activo::before { background: var(--marino); box-shadow: none; }
+.fila-flecha { flex: none; display: grid; place-items: center; color: var(--gris-claro); transition: transform 0.3s var(--curva); }
+.fila-plegable.abierta .fila-flecha { transform: rotate(180deg); color: var(--marino); }
+.fila-detalle { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s var(--curva), visibility 0s 0.3s; }
+.fila-plegable.abierta .fila-detalle { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.3s var(--curva); }
+.fila-detalle > div { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+.fila-plegable.abierta .fila-detalle > div { padding: 12px 16px 16px; border-top: 1px solid var(--borde); }
+.fila-controles { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.fila-controles .campo { min-width: 180px; }
+.comprobante { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--marino); }
+.mentor-sesiones { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mentor-sesiones .sesion { padding: 8px 0; }
+@media (max-width: 640px) { .fila-rol, .fila-dato { display: none; } .fila-resumen { padding: 9px 12px; gap: 10px; } }
+
+/* ---------- Inicio: la imagen del panel y los accesos ---------- */
+@media (max-width: 760px) { .resumen-hero { grid-template-columns: 1fr; padding: 1.1rem; } .resumen-hero-imagen { order: -1; max-height: 170px; } }
+
+/* ---------- Fondo con la textura, muy suave ---------- */
+.contenido { position: relative; isolation: isolate; }
+.contenido::before { content: ''; position: fixed; top: 0; right: 0; z-index: -1; width: min(50vw, 720px); height: 100vh; pointer-events: none; background: url('./assets/fondo-textura.webp') right top / cover no-repeat; opacity: 0.12;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 100%); mask-image: linear-gradient(to left, #000 20%, transparent 100%); }
+.barra-movil { z-index: 20; }
+
+/* ---------- Cursos en demanda: una columna hasta que haya mucho ancho ---------- */
+.demanda-grid { grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 1500px) { .demanda-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.demanda-titulo { margin: 12px 0 2px; font-size: 15px; }
+.barra-valor-caja { min-width: 120px; }
+
+/* ---------- Criterios de IA: la lista de cursos, ordenada ---------- */
+.criterios { gap: 12px; }
+.cursos-barra { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 10px 0 8px; }
+.cursos-barra input { flex: 1; min-width: 200px; }
+.cursos-prueba { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; max-height: 232px; overflow-y: auto; margin: 0 0 14px; padding: 8px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 16px; scrollbar-width: thin; }
+.curso-chip { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 7px 10px; font-size: 13px; font-weight: 500; text-align: left; border: 1px solid transparent; border-radius: 12px; background: #fff; }
+.curso-chip-marca { flex: none; display: grid; place-items: center; width: 17px; height: 17px; font-size: 11px; font-weight: 800; color: #fff; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--gris-claro); }
+.curso-chip-texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.curso-chip.marcado { color: var(--tinta); background: var(--marino-claro); border-color: var(--marino); }
+.curso-chip.marcado .curso-chip-marca { background: var(--marino); box-shadow: none; }
+.vista-previa { padding: 14px; border-radius: 16px; }
+.vista-previa-puesto { background: var(--marino); }
+.vista-previa-lista b { font-size: 18px; }
+
+/* ---------- Ranking: el puesto, sin emojis ---------- */
+.puesto { display: inline-grid; place-items: center; width: 26px; height: 26px; font-size: 12.5px; font-weight: 800; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--borde); }
+.puesto-1 { color: #fff; background: var(--tinta); box-shadow: none; }
+.puesto-2 { color: #fff; background: var(--marino); box-shadow: none; }
+.puesto-3 { color: var(--marino); background: var(--marino-claro); box-shadow: none; }
+
+/* ---------- Pantalla de bienvenida al entrar ---------- */
+.bienvenida { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: #fff; cursor: pointer; animation: bienvenida-entra 0.5s ease-out backwards; transition: opacity 0.6s ease, transform 0.6s var(--curva); }
+.bienvenida.saliendo { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.bienvenida-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center;
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 70%); mask-image: linear-gradient(to right, transparent 8%, #000 70%); animation: bienvenida-zoom 4s ease-out both; }
+.bienvenida-centro { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; padding: 1.4rem 2rem; text-align: center; background: rgb(255 255 255 / 86%); backdrop-filter: blur(6px); border-radius: 28px; animation: subir 0.8s var(--curva) 0.15s backwards; }
+.bienvenida-logo { color: var(--tinta); }
+.bienvenida-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--marino); }
+.bienvenida-centro h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+.bienvenida-sub { margin-bottom: 0.4rem; font-size: 14px; color: var(--suave); }
+@keyframes bienvenida-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bienvenida-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .tarjeta { padding: 14px; border-radius: 18px; }
+  .barra-filtros > * { flex: 1 1 140px; }
+  .barra-filtros .sel { display: block; }
+  .resumen-cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-curso { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .kpi { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pagina-cabecera h1 { font-size: 26px; }
+  .acciones { gap: 6px; }
+}

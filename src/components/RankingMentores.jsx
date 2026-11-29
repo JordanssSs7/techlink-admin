@@ -1,9 +1,8 @@
 import { useState } from 'react'
+import FotoUsuario from './FotoUsuario'
 import useApi from '../hooks/useApi'
 import EstadoCarga from './EstadoCarga'
 import Seleccion from './Seleccion'
-
-const MEDALLAS = { 1: '🥇', 2: '🥈', 3: '🥉' }
 
 function dos(n) {
   return String(n).padStart(2, '0')
@@ -137,17 +136,22 @@ function RankingMentores() {
             </thead>
             <tbody>
               {mentores.map((m) => (
-                <tr key={m.id} className={m.estado === 'INACTIVO' ? 'fila-inactiva' : ''}>
+                <tr key={m.id} className={`${m.estado === 'INACTIVO' ? 'fila-inactiva' : ''}${m.posicion === 1 ? ' fila-primero' : ''}`}>
                   <td>
-                    <span aria-label={`Puesto ${m.posicion}`}>{MEDALLAS[m.posicion] ?? m.posicion}</span>
+                    <span className={`puesto${m.posicion <= 3 ? ` puesto-${m.posicion}` : ''}`} aria-label={`Puesto ${m.posicion}`}>{m.posicion}</span>
                   </td>
-                  <td className="celda-doble">
-                    {m.nombre}
-                    <small>
-                      {m.especialidad ? `${m.especialidad} · ` : ''}
-                      {m.correo}
-                      {m.estado === 'INACTIVO' ? ' · inactivo' : ''}
-                    </small>
+                  <td>
+                    <div className="mentor-celda">
+                      <FotoUsuario id={m.usuario_id} nombres={m.nombre.split(' ')[0]} apellidos={m.nombre.split(' ').slice(1).join(' ')} version={m.foto} tam={36} enLinea />
+                      <span className="celda-doble">
+                        {m.nombre}
+                        <small>
+                          {m.especialidad ? `${m.especialidad} · ` : ''}
+                          {m.correo}
+                          {m.estado === 'INACTIVO' ? ' · inactivo' : ''}
+                        </small>
+                      </span>
+                    </div>
                   </td>
                   <td>
                     <strong>{horas(m.horas)}</strong>

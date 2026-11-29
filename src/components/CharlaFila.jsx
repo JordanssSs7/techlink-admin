@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 const ESTADOS = {
-  VIGENTE: { texto: 'Vigente', color: 'verde' },
-  PASADA: { texto: 'Pasada', color: 'gris' },
+  VIGENTE: { texto: 'Vigente', color: 'azul' },
+  PASADA: { texto: 'Finalizada', color: 'verde' },
   INACTIVA: { texto: 'Desactivada', color: 'rojo' },
 }
 

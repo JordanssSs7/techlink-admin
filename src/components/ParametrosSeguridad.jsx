@@ -145,7 +145,7 @@ function Formulario({ datos, onGuardado }) {
 // Parámetros de seguridad del sistema (HU-60): pide GET /parametros-seguridad/ y los guarda con PUT. Los cambios rigen en
 // los siguientes inicios de sesión.
 function ParametrosSeguridad() {
-  const { datos, setDatos, cargando, error, recargar } = useApi('/parametros-seguridad/')
+  const { datos, setDatos, cargando, error, recargar } = useApi('/parametros-seguridad/', {}, { vivo: false })
   const [aviso, setAviso] = useState(null)
 
   useEffect(() => {
