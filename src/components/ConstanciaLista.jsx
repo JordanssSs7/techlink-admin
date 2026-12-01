@@ -5,11 +5,14 @@ import { formatearFechaHora } from '../formatos'
 import useApi from '../hooks/useApi'
 import Aviso from './Aviso'
 import Buscador from './Buscador'
+import Icono from './Icono'
 import EstadoCarga from './EstadoCarga'
+import ModalConfirmar from './ModalConfirmar'
 import Paginacion from './Paginacion'
 
 const TAMANO_PAGINA = 10
 const horas = (h) => `${String(Number(h)).replace('.', ',')} h`
+const iniciales = (nombre) => (nombre || '?').split(' ').filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('')
 
 // Constancias de mentoría (HU-27): los mentores que llegaron a las horas mínimas. Se pide la lista por páginas y se emite
 // cada constancia con POST /constancias/{id}/emitir/; el mentor recibe un aviso y ya puede descargarla.
@@ -19,6 +22,7 @@ function ConstanciaLista() {
   const [pagina, setPagina] = useState(1)
   const [aviso, setAviso] = useState(null)
   const [emitiendo, setEmitiendo] = useState(null)
+  const [porConfirmar, setPorConfirmar] = useState(null)
 
   const params = { page: pagina, page_size: TAMANO_PAGINA }
   if (estado) params.estado = estado
@@ -40,7 +44,6 @@ function ConstanciaLista() {
   }
 
   async function emitir(c) {
-    if (!window.confirm(`¿Emitir la constancia de ${c.mentor_nombre}? Recibirá un aviso y podrá descargarla.`)) return
     setEmitiendo(c.id)
     try {
       const { data } = await api.post(`/constancias/${c.id}/emitir/`)
@@ -126,7 +129,7 @@ function ConstanciaLista() {
                   <td>
                     {c.estado === 'PENDIENTE' && (
                       // Amarillo mientras está por emitir; al emitirse la fila pasa a la etiqueta verde "Emitida".
-                      <button className="btn btn-pendiente" disabled={emitiendo === c.id} onClick={() => emitir(c)}>
+                      <button className="btn btn-pendiente" disabled={emitiendo === c.id} onClick={() => setPorConfirmar(c)}>
                         {emitiendo === c.id ? <><span className="giro" aria-hidden="true" />Emitiendo…</> : 'Emitir constancia'}
                       </button>
                     )}
@@ -142,6 +145,35 @@ function ConstanciaLista() {
       )}
 
       {!error && <Paginacion pagina={pagina} total={total} tamano={TAMANO_PAGINA} onCambiar={setPagina} />}
+
+      <ModalConfirmar
+        abierto={porConfirmar !== null}
+        titulo="Emitir constancia"
+        texto="Confirma que este mentor cumplió las horas mínimas de mentoría."
+        etiquetaConfirmar="Emitir constancia"
+        onCancelar={() => setPorConfirmar(null)}
+        onConfirmar={() => { const c = porConfirmar; setPorConfirmar(null); emitir(c) }}
+      >
+        {porConfirmar && (
+          <>
+            <div className="modal-mentor">
+              <span className="modal-avatar">{iniciales(porConfirmar.mentor_nombre)}</span>
+              <div className="modal-mentor-datos">
+                <strong>{porConfirmar.mentor_nombre}</strong>
+                <small>{porConfirmar.especialidad ? `${porConfirmar.especialidad} · ` : ''}{porConfirmar.mentor_correo}</small>
+              </div>
+              <div className="modal-horas">
+                <strong>{horas(porConfirmar.horas_al_cumplir)}</strong>
+                <small>cumplidas</small>
+              </div>
+            </div>
+            <p className="modal-nota">
+              <Icono nombre="chat" tam={15} />
+              Recibirá un aviso y podrá descargarla en la aplicación.
+            </p>
+          </>
+        )}
+      </ModalConfirmar>
     </>
   )
 }

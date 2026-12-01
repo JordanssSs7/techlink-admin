@@ -318,3 +318,23 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--tinta); }
 /* ---------- Constancia recién generada: aparece en verde con un pequeño salto ---------- */
 .hecho { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--verde); border-radius: var(--radio-sm); animation: salto 0.45s var(--curva); }
 @keyframes salto { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+
+/* ---------- Ventana de confirmación (ModalConfirmar) ---------- */
+.modal-fondo { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgb(0 0 51 / 42%); backdrop-filter: blur(5px); animation: modal-fondo 0.2s ease; }
+.modal-tarjeta { width: min(440px, 100%); padding: 30px 28px 24px; text-align: center; background: var(--superficie); border-radius: 22px; box-shadow: 0 30px 60px -24px rgb(0 0 51 / 55%), 0 2px 8px rgb(16 16 24 / 10%); animation: modal-entra 0.34s var(--curva); }
+.modal-icono { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 16px; color: var(--marino); background: var(--marino-claro); border-radius: 50%; box-shadow: 0 0 0 8px rgb(238 240 248 / 55%); }
+.modal-titulo { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; color: var(--tinta); }
+.modal-texto { margin: 0 auto 18px; max-width: 340px; font-size: 14px; line-height: 1.5; color: var(--suave); }
+.modal-mentor { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 14px; text-align: left; background: var(--plomo-50); border: 1px solid var(--borde); border-radius: 14px; }
+.modal-avatar { flex: none; display: grid; place-items: center; width: 42px; height: 42px; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: #fff; background: var(--marino); border-radius: 50%; }
+.modal-mentor-datos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.modal-mentor-datos strong { font-size: 15px; color: var(--tinta); }
+.modal-mentor-datos small, .modal-horas small { font-size: 12px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal-horas { flex: none; display: flex; flex-direction: column; align-items: flex-end; padding-left: 12px; border-left: 1px solid var(--borde); }
+.modal-horas strong { font-size: 19px; line-height: 1.1; color: var(--tinta); }
+.modal-nota { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 22px; font-size: 13px; color: var(--suave); }
+.modal-acciones { display: flex; gap: 10px; }
+.modal-acciones .btn { flex: 1; justify-content: center; padding-block: 11px; }
+@keyframes modal-fondo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-entra { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .modal-fondo, .modal-tarjeta { animation: none; } }
